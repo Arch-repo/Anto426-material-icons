@@ -1,0 +1,9 @@
+This repository vendors Material Symbols SVG assets from the npm package
+@material-symbols/svg-300.
+
+Package: @material-symbols/svg-300
+Version: 0.45.2
+Source: https://www.npmjs.com/package/@material-symbols/svg-300
+Upstream icon project: https://github.com/google/material-design-icons
+License: Apache-2.0
+
