@@ -4,7 +4,8 @@ set -euo pipefail
 repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 source_dir="$repo_dir/vendor/source"
 theme_name="${ANTO426_ICON_THEME:-Anto426-Material}"
-theme_dir="$repo_dir/icons/$theme_name"
+output_root="${ANTO426_ICON_OUTPUT_ROOT:-$repo_dir/icons}"
+theme_dir="$output_root/$theme_name"
 style="${ANTO426_MATERIAL_STYLE:-rounded}"
 variant="${ANTO426_MATERIAL_VARIANT:-regular}"
 
@@ -53,6 +54,7 @@ render_glyph() {
     local paths
 
     paths="$(svg_paths "$source_svg" "$icon_fill")"
+    mkdir -p "$(dirname "$output")"
     cat >"$output" <<EOF
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 -960 960 960">
   <g transform="translate(96 -96) scale(0.8)">
@@ -68,6 +70,7 @@ render_tile() {
     local paths
 
     paths="$(svg_paths "$source_svg" "$icon_fill")"
+    mkdir -p "$(dirname "$output")"
     cat >"$output" <<EOF
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 -960 960 960">
   <rect x="64" y="-896" width="832" height="832" rx="248" fill="$tile_surface"/>
@@ -198,5 +201,4 @@ build_theme() {
 }
 
 build_theme
-printf 'built %s from %s/%s (%s)\n' "$theme_name" "$source_dir" "$style" "$variant"
-
+printf 'built %s at %s from %s/%s (%s)\n' "$theme_name" "$theme_dir" "$source_dir" "$style" "$variant"

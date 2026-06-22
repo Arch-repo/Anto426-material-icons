@@ -25,6 +25,7 @@ Useful overrides:
 ANTO426_MATERIAL_STYLE=outlined ./scripts/build-theme.sh
 ANTO426_MATERIAL_VARIANT=fill ./scripts/build-theme.sh
 ANTO426_ICON_FILL='#f6f7fb' ANTO426_ICON_ACCENT='#8ab4f8' ./scripts/build-theme.sh
+ANTO426_ICON_OUTPUT_ROOT=/tmp/icons ./scripts/build-theme.sh
 ```
 
 ## Arch Package
@@ -51,4 +52,3 @@ gsettings set org.gnome.desktop.interface icon-theme Anto426-Material
 ./scripts/update-vendor.sh
 ./scripts/build-theme.sh
 ```
-
