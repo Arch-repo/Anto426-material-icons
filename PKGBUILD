@@ -1,6 +1,6 @@
 # Maintainer: anto426
 pkgname=anto426-material-icons
-pkgver=0.45.2
+pkgver=0.49.0
 pkgrel=1
 pkgdesc='Google Material Symbols icon theme for Anto426'
 arch=('any')

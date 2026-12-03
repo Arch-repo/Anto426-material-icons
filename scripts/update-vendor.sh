@@ -3,7 +3,7 @@ set -euo pipefail
 
 repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 package="${ANTO426_MATERIAL_NPM_PACKAGE:-@material-symbols/svg-300}"
-version="${ANTO426_MATERIAL_NPM_VERSION:-0.45.2}"
+version="${ANTO426_MATERIAL_NPM_VERSION:-0.49.0}"
 
 rm -rf "$repo_dir/vendor"
 mkdir -p "$repo_dir/vendor"
